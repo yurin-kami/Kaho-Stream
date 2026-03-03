@@ -1,0 +1,47 @@
+# 二进制输出
+/bin/
+/build/
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+
+# Go 相关
+*.test
+*.out
+vendor/
+go.work
+go.work.sum
+
+# IDE 与编辑器
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# 环境变量与密钥（绝不提交）
+.env
+.env.*
+*.pem
+*.key
+*.crt
+credentials.json
+
+# 日志文件
+*.log
+logs/
+
+# 配置覆盖（本地开发用）
+configs/*.local.yaml
+
+# 容器与部署临时文件
+tmp/
+.tmp/
+
+# 测试覆盖率报告
+coverage.html
+coverage.out

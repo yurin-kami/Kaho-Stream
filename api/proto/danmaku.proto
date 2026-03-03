@@ -1,0 +1,73 @@
+syntax = "proto3";
+
+package kaho.danmaku.v1;
+
+option go_package = "github.com/yurin-kami/Kaho-Stream/api/proto/gen/danmaku/v1";
+
+// ============================================================
+// 弹幕消息定义
+// ============================================================
+
+// DanmakuMode 弹幕显示模式
+enum DanmakuMode {
+  DANMAKU_MODE_UNSPECIFIED = 0; // 未指定
+  DANMAKU_MODE_SCROLL      = 1; // 滚动弹幕
+  DANMAKU_MODE_TOP         = 2; // 顶部固定
+  DANMAKU_MODE_BOTTOM      = 3; // 底部固定
+}
+
+// Danmaku 弹幕消息体，用于内部 gRPC 传输
+message Danmaku {
+  string       id        = 1;  // 弹幕唯一 ID
+  string       video_id  = 2;  // 视频 ID
+  int64        user_id   = 3;  // 用户 ID
+  string       content   = 4;  // 弹幕内容
+  double       play_time = 5;  // 视频播放时间戳（秒）
+  string       color     = 6;  // 颜色值（如 "#FFFFFF"）
+  DanmakuMode  mode      = 7;  // 显示模式
+  int64        created_at = 8; // 创建时间（Unix 毫秒时间戳）
+}
+
+// ============================================================
+// 推送服务 (Pusher Service)
+// ============================================================
+
+// PushDanmakuRequest 向指定网关节点推送弹幕
+message PushDanmakuRequest {
+  Danmaku danmaku      = 1; // 弹幕消息
+  repeated int64 user_ids = 2; // 目标用户 ID 列表
+}
+
+// PushDanmakuResponse 推送响应
+message PushDanmakuResponse {
+  int32 success_count = 1; // 成功推送数量
+  int32 fail_count    = 2; // 推送失败数量
+}
+
+// PusherService 推送服务接口定义
+service PusherService {
+  // PushDanmaku 向网关节点推送弹幕消息
+  rpc PushDanmaku(PushDanmakuRequest) returns (PushDanmakuResponse);
+}
+
+// ============================================================
+// 过滤服务 (Filter Service)
+// ============================================================
+
+// FilterDanmakuRequest 过滤请求
+message FilterDanmakuRequest {
+  Danmaku danmaku = 1; // 待过滤的弹幕
+}
+
+// FilterDanmakuResponse 过滤响应
+message FilterDanmakuResponse {
+  bool    is_blocked = 1; // 是否被拦截
+  string  reason     = 2; // 拦截原因（为空表示通过）
+  Danmaku danmaku    = 3; // 过滤后的弹幕（可能内容已被替换）
+}
+
+// FilterService 过滤服务接口定义
+service FilterService {
+  // FilterDanmaku 对弹幕进行敏感词过滤
+  rpc FilterDanmaku(FilterDanmakuRequest) returns (FilterDanmakuResponse);
+}

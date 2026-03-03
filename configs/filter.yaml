@@ -1,0 +1,42 @@
+# ============================================================
+# Filter 过滤服务配置
+# ============================================================
+
+server:
+  # gRPC 监听地址
+  grpc_addr: ":9091"
+
+# Kafka 配置
+kafka:
+  brokers:
+    - "localhost:9092"
+  # 消费 topic（原始弹幕）
+  consume_topic: "danmaku-raw"
+  # 生产 topic（过滤后的弹幕）
+  produce_topic: "danmaku-filtered"
+  group_id: "filter-group"
+
+# etcd 配置（动态敏感词字典）
+etcd:
+  endpoints:
+    - "localhost:2379"
+  # 敏感词字典的 key 前缀
+  dict_prefix: "/kaho/filter/dict/"
+  # 黑名单 key 前缀
+  blacklist_prefix: "/kaho/filter/blacklist/"
+  # 监听变更的超时时间（秒）
+  watch_timeout: 0  # 0 表示永不超时
+
+# Redis 配置
+redis:
+  addr: "localhost:6379"
+  password: ""
+  db: 0
+  pool_size: 20
+
+# 日志配置
+log:
+  level: "info"
+  format: "json"
+  output: "stdout"
+  file_path: "logs/filter.log"

@@ -1,0 +1,37 @@
+# ============================================================
+# Pusher 推送服务配置
+# ============================================================
+
+server:
+  # gRPC 监听地址
+  grpc_addr: ":9090"
+
+# Kafka 消费者配置
+kafka:
+  brokers:
+    - "localhost:9092"
+  topic: "danmaku-filtered"
+  group_id: "pusher-group"
+  # 每次拉取的最大消息数
+  max_poll_records: 500
+
+# Redis 配置（读取用户路由表）
+redis:
+  addr: "localhost:6379"
+  password: ""
+  db: 0
+  pool_size: 50
+
+# gRPC 客户端配置（连接网关节点）
+grpc_client:
+  # 连接超时（秒）
+  dial_timeout: 5
+  # 是否启用负载均衡
+  load_balancing: true
+
+# 日志配置
+log:
+  level: "info"
+  format: "json"
+  output: "stdout"
+  file_path: "logs/pusher.log"
