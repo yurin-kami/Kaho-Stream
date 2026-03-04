@@ -20,6 +20,9 @@ kafka:
 etcd:
   endpoints:
     - "localhost:2379"
+  # etcd 认证 (root 用户)
+  username: "root"
+  password: "koyanagi"
   # 敏感词字典的 key 前缀
   dict_prefix: "/kaho/filter/dict/"
   # 黑名单 key 前缀
@@ -30,7 +33,7 @@ etcd:
 # Redis 配置
 redis:
   addr: "localhost:6379"
-  password: ""
+  password: "koyanagi"
   db: 0
   pool_size: 20
 

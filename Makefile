@@ -78,7 +78,8 @@ test-integration: ## 运行集成测试（需要外部依赖）
 .PHONY: proto
 proto: ## 生成 Protobuf Go 代码
 	@mkdir -p $(PROTO_OUT)
-	protoc --go_out=$(PROTO_OUT) --go_opt=paths=source_relative \
+	protoc -I$(PROTO_DIR) \
+		--go_out=$(PROTO_OUT) --go_opt=paths=source_relative \
 		--go-grpc_out=$(PROTO_OUT) --go-grpc_opt=paths=source_relative \
 		$(PROTO_DIR)/*.proto
 	@echo ">>> Protobuf 代码已生成至 $(PROTO_OUT)"
@@ -97,11 +98,15 @@ docker-build: ## 构建所有服务的 Docker 镜像
 
 .PHONY: docker-up
 docker-up: ## 启动本地 Docker Compose 环境
-	docker compose -f deployments/docker-compose.yaml up -d
+	docker compose -f deployments/docker/docker-compose.yaml up -d
 
 .PHONY: docker-down
 docker-down: ## 停止本地 Docker Compose 环境
-	docker compose -f deployments/docker-compose.yaml down
+	docker compose -f deployments/docker/docker-compose.yaml down
+
+.PHONY: docker-clean
+docker-clean: ## 停止环境并清除所有数据卷
+	docker compose -f deployments/docker/docker-compose.yaml down -v
 
 # ============================================================
 # 帮助

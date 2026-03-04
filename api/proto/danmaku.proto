@@ -2,7 +2,7 @@ syntax = "proto3";
 
 package kaho.danmaku.v1;
 
-option go_package = "github.com/yurin-kami/Kaho-Stream/api/proto/gen/danmaku/v1";
+option go_package = "github.com/yurin-kami/Kaho-Stream/api/proto/gen";
 
 // ============================================================
 // 弹幕消息定义
