@@ -85,28 +85,38 @@ proto: ## 生成 Protobuf Go 代码
 	@echo ">>> Protobuf 代码已生成至 $(PROTO_OUT)"
 
 # ============================================================
-# Docker
+# 容器 (podman)
 # ============================================================
 
-.PHONY: docker-build
-docker-build: ## 构建所有服务的 Docker 镜像
+COMPOSE_FILE := deployments/docker/docker-compose.yaml
+
+.PHONY: build-image
+build-image: ## 构建所有服务的容器镜像
 	@for svc in $(SERVICES); do \
-		echo ">>> 构建 Docker 镜像: kaho-stream-$$svc"; \
-		docker build -t kaho-stream-$$svc:$(VERSION) \
+		echo ">>> 构建容器镜像: kaho-stream-$$svc"; \
+		podman build -t kaho-stream-$$svc:$(VERSION) \
 			-f deployments/docker/$$svc.Dockerfile .; \
 	done
 
-.PHONY: docker-up
-docker-up: ## 启动本地 Docker Compose 环境
-	docker compose -f deployments/docker/docker-compose.yaml up -d
+.PHONY: up
+up: ## 启动本地 podman-compose 环境
+	podman-compose -f $(COMPOSE_FILE) up -d
 
-.PHONY: docker-down
-docker-down: ## 停止本地 Docker Compose 环境
-	docker compose -f deployments/docker/docker-compose.yaml down
+.PHONY: down
+down: ## 停止本地 podman-compose 环境
+	podman-compose -f $(COMPOSE_FILE) down
 
-.PHONY: docker-clean
-docker-clean: ## 停止环境并清除所有数据卷
-	docker compose -f deployments/docker/docker-compose.yaml down -v
+.PHONY: clean-volumes
+clean-volumes: ## 停止环境并清除所有数据卷
+	podman-compose -f $(COMPOSE_FILE) down -v
+
+.PHONY: logs
+logs: ## 查看所有服务日志（实时）
+	podman-compose -f $(COMPOSE_FILE) logs -f
+
+.PHONY: ps
+ps: ## 显示运行中的容器
+	podman-compose -f $(COMPOSE_FILE) ps
 
 # ============================================================
 # 帮助

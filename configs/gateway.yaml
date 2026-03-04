@@ -37,7 +37,7 @@ redis:
 grpc:
   addr: ":9080"
   # 最大接收消息大小（字节）
-  max_recv_msg_size: 4194304   # 4MB
+  max_recv_msg_size: 4194304 # 4MB
 
 # MySQL 配置
 mysql:
@@ -45,6 +45,11 @@ mysql:
   max_open_conns: 50
   max_idle_conns: 10
   conn_max_lifetime_sec: 3600
+
+# MongoDB 配置（弹幕存储）
+mongodb:
+  uri: "mongodb://KAHO:koyanagi@localhost:27017/kaho_stream?authSource=admin"
+  database: "kaho_stream"
 
 # ============================================================
 # 静态资源存储配置
@@ -54,20 +59,20 @@ mysql:
 # 环境变量覆盖格式: KAHO_STORAGE_OSS_ACCESS_KEY_ID 等
 
 storage:
-  # ---- 阿里云 OSS 配置 ----
+  # ---- 中科院 OSS 配置 ----
   oss:
-    endpoint: "oss-cn-hangzhou.aliyuncs.com"
+    endpoint: ""
     bucket: "kaho-stream"
     # AccessKey（通过环境变量 KAHO_STORAGE_OSS_ACCESS_KEY_ID 注入）
     access_key_id: ""
     # AccessSecret（通过环境变量 KAHO_STORAGE_OSS_ACCESS_KEY_SECRET 注入）
     access_key_secret: ""
     # 预签名 URL 有效期（秒）
-    presign_expire_sec: 900            # 15 分钟
+    presign_expire_sec: 900 # 15 分钟
     # 上传回调地址（Nginx 反代后的公网地址）
     callback_url: "https://localhost/api/v1/upload/callback"
     # 允许上传的最大文件大小（字节）
-    max_file_size: 2147483648          # 2GB
+    max_file_size: 2147483648 # 2GB
     # 允许的文件类型
     allowed_types:
       - "video/mp4"
@@ -78,9 +83,9 @@ storage:
   # ---- GitHub 图床配置 ----
   github:
     # 图床仓库拥有者（用户名或组织名）
-    owner: "yurin-kami"
+    owner: ""
     # 图床仓库名称
-    repo: "kaho-stream-assets"
+    repo: ""
     # 默认分支
     branch: "main"
     # Personal Access Token（通过环境变量 KAHO_STORAGE_GITHUB_TOKEN 注入）
@@ -88,19 +93,20 @@ storage:
     # CDN 基础 URL（jsDelivr）
     cdn_base_url: "https://cdn.jsdelivr.net/gh"
     # 允许上传的最大文件大小（字节）
-    max_file_size: 5242880             # 5MB
+    max_file_size: 5242880 # 5MB
     # 允许的文件类型
     allowed_types:
       - "image/jpeg"
+      - "image/jpg"
       - "image/png"
       - "image/webp"
       - "image/gif"
     # 仓库容量警戒线（字节），超过后应通知管理员
-    repo_size_warn: 838860800          # 800MB
+    repo_size_warn: 87960930222080 # 80GB
 
 # 日志配置
 log:
-  level: "info"       # debug, info, warn, error
-  format: "json"      # json, text
-  output: "stdout"    # stdout, file
+  level: "info" # debug, info, warn, error
+  format: "json" # json, text
+  output: "stdout" # stdout, file
   file_path: "logs/gateway.log"

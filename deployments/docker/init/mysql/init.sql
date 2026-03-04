@@ -38,7 +38,7 @@ CREATE TABLE IF NOT EXISTS `videos` (
     `created_at`     DATETIME        NOT NULL DEFAULT CURRENT_TIMESTAMP,
     `updated_at`     DATETIME        NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
     PRIMARY KEY (`id`),
-    KEY `idx_owner_id` (`owner_id`),
+    KEY `idx_videos_owner_id` (`owner_id`),
     KEY `idx_created_at` (`created_at`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='视频表';
 
@@ -58,7 +58,7 @@ CREATE TABLE IF NOT EXISTS `resources` (
     `created_at`    DATETIME        NOT NULL DEFAULT CURRENT_TIMESTAMP,
     `updated_at`    DATETIME        NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
     PRIMARY KEY (`id`),
-    KEY `idx_owner_id` (`owner_id`),
+    KEY `idx_resources_owner_id` (`owner_id`),
     KEY `idx_storage_type` (`storage`, `type`),
     KEY `idx_status` (`status`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='静态资源元数据表';
@@ -70,7 +70,7 @@ CREATE TABLE IF NOT EXISTS `user_block_words` (
     `keyword`    VARCHAR(128)    NOT NULL COMMENT '屏蔽关键词',
     `created_at` DATETIME        NOT NULL DEFAULT CURRENT_TIMESTAMP,
     PRIMARY KEY (`id`),
-    KEY `idx_user_id` (`user_id`)
+    KEY `idx_ubw_user_id` (`user_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='用户自定义屏蔽词';
 
 -- ---------- 成就表 ----------
@@ -81,7 +81,7 @@ CREATE TABLE IF NOT EXISTS `achievements` (
     `name`        VARCHAR(128)    NOT NULL COMMENT '成就名称',
     `achieved_at` DATETIME        NOT NULL DEFAULT CURRENT_TIMESTAMP,
     PRIMARY KEY (`id`),
-    KEY `idx_user_id` (`user_id`),
+    KEY `idx_achievements_user_id` (`user_id`),
     UNIQUE KEY `uk_user_type` (`user_id`, `type`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='用户成就系统';
 
